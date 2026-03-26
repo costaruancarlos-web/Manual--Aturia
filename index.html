@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Anatomia do CDB & Renda Fixa</title>
+  <meta name="description" content="Guia visual sobre CDB, renda fixa, liquidez, risco, FGC, marcação a mercado e estratégia de alocação." />
+  <style>
+    :root{
+      --bg:#0b1320;
+      --bg-soft:#111c2d;
+      --card:#162338;
+      --line:#29415f;
+      --text:#eef4ff;
+      --muted:#b8c7de;
+      --green:#21c58b;
+      --green-soft:#1aa977;
+      --gold:#d9a441;
+      --blue:#4f8cff;
+      --danger:#ff6b6b;
+      --shadow: 0 12px 30px rgba(0,0,0,.25);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #09111d 0%, #0d1727 100%);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{
+      width:min(100% - 32px, var(--max));
+      margin:0 auto;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:30;
+      backdrop-filter: blur(12px);
+      background: rgba(9,17,29,.75);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+
+    .logo{
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      display:grid;
+      place-items:center;
+      color:#08111c;
+      font-weight:900;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .nav-links a{
+      padding:8px 12px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:14px;
+      transition:.2s ease;
+    }
+
+    .nav-links a:hover{
+      color:var(--text);
+      border-color:rgba(255,255,255,.18);
+      background:rgba(255,255,255,.04);
+    }
+
+    .hero{
+      padding:72px 0 36px;
+    }
+
+    .hero-wrap{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .hero-card{
+      background:
+        radial-gradient(circle at top right, rgba(79,140,255,.16), transparent 30%),
+        radial-gradient(circle at left bottom, rgba(33,197,139,.16), transparent 28%),
+        var(--bg-soft);
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:28px;
+      padding:34px;
+      box-shadow:var(--shadow);
+    }
+
+    .eyebrow{
+      display:inline-block;
+      font-size:13px;
+      font-weight:700;
+      color:#0e1a28;
+      background:linear-gradient(90deg, var(--green), #75e8bf);
+      padding:8px 12px;
+      border-radius:999px;
+      margin-bottom:16px;
+    }
+
+    h1{
+      margin:0 0 14px;
+      font-size: clamp(34px, 6vw, 58px);
+      line-height:1.06;
+      letter-spacing:-1.8px;
+    }
+
+    .hero p{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:18px;
+      max-width:700px;
+    }
+
+    .cta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .btn{
+      padding:13px 18px;
+      border-radius:14px;
+      font-weight:700;
+      border:1px solid transparent;
+      transition:.2s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg, var(--green), var(--green-soft));
+      color:#08111c;
+    }
+
+    .btn-secondary{
+      background:transparent;
+      color:var(--text);
+      border-color:rgba(255,255,255,.12);
+    }
+
+    .btn:hover{transform:translateY(-1px)}
+
+    .hero-side{
+      display:grid;
+      gap:16px;
+    }
+
+    .metric{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:22px;
+      padding:20px;
+      box-shadow:var(--shadow);
+    }
+
+    .metric h3{
+      margin:0 0 6px;
+      font-size:16px;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .metric strong{
+      font-size:24px;
+      display:block;
+      margin-bottom:6px;
+    }
+
+    section{
+      padding:22px 0;
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      align-items:end;
+      margin-bottom:18px;
+    }
+
+    .section-head h2{
+      margin:0;
+      font-size: clamp(24px, 4vw, 38px);
+      letter-spacing:-1px;
+    }
+
+    .section-head p{
+      margin:0;
+      color:var(--muted);
+      max-width:720px;
+    }
+
+    .grid{
+      display:grid;
+      gap:18px;
+    }
+
+    .grid-3{grid-template-columns: repeat(3, 1fr);}
+    .grid-2{grid-template-columns: repeat(2, 1fr);}
+    .grid-4{grid-template-columns: repeat(4, 1fr);}
+
+    .card{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      padding:22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3, .card h4{
+      margin-top:0;
+      margin-bottom:10px;
+      letter-spacing:-.3px;
+    }
+
+    .card p{
+      color:var(--muted);
+      margin:0 0 12px;
+    }
+
+    .badge{
+      display:inline-block;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+
+    .b-yellow{background:rgba(217,164,65,.16); color:#ffd27d;}
+    .b-green{background:rgba(33,197,139,.16); color:#7ff3c7;}
+    .b-blue{background:rgba(79,140,255,.16); color:#a8c7ff;}
+    .b-red{background:rgba(255,107,107,.16); color:#ffaeae;}
+
+    ul{
+      margin:10px 0 0 18px;
+      padding:0;
+      color:var(--muted);
+    }
+
+    .quote{
+      padding:24px;
+      border-left:4px solid var(--green);
+      background:linear-gradient(180deg, rgba(33,197,139,.08), rgba(255,255,255,.02));
+      border-radius:16px;
+      color:var(--text);
+      font-size:18px;
+      font-weight:600;
+    }
+
+    .timeline{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:14px;
+    }
+
+    .step{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:18px;
+      position:relative;
+    }
+
+    .step .num{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, var(--green), var(--blue));
+      color:#09111d;
+      font-weight:900;
+      margin-bottom:12px;
+    }
+
+    .footer{
+      padding:42px 0 70px;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    .small{
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    .divider{
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+      margin:28px 0;
+    }
+
+    @media (max-width: 960px){
+      .hero-wrap,
+      .grid-3,
+      .grid-4,
+      .timeline{
+        grid-template-columns:1fr;
+      }
+      .grid-2{
+        grid-template-columns:1fr;
+      }
+      .section-head{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+    }
+
+    @media (max-width: 640px){
+      .nav{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .hero{
+        padding-top:38px;
+      }
+      .hero-card{
+        padding:24px;
+      }
+      .cta{
+        flex-direction:column;
+      }
+      .btn{
+        width:100%;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="logo">A</div>
+        <div>
+          <div>AtúriaFin</div>
+          <div class="small">Blueprint da Renda Fixa</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#fundamento">Fundamento</a>
+        <a href="#tipos">Tipos</a>
+        <a href="#liquidez">Liquidez</a>
+        <a href="#riscos">Riscos</a>
+        <a href="#fgc">FGC</a>
+        <a href="#estrategia">Estratégia</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="hero-card">
+          <span class="eyebrow">Guia visual de CDB e Renda Fixa</span>
+          <h1>A Anatomia do CDB & Renda Fixa</h1>
+          <p>
+            Entenda, de forma clara, como funcionam os títulos de renda fixa, os tipos de rentabilidade,
+            o dilema entre liquidez e prêmio, os riscos escondidos e a lógica estratégica por trás da alocação.
+          </p>
+
+          <div class="cta">
+            <a class="btn btn-primary" href="#fundamento">Começar leitura</a>
+            <a class="btn btn-secondary" href="#estrategia">Ver matriz de decisão</a>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="metric">
+            <h3>Ideia central</h3>
+            <strong>Renda fixa não é risco zero</strong>
+            <span class="small">Ela tem previsibilidade contratual, mas também tem crédito, liquidez, mercado e reinvestimento.</span>
+          </div>
+          <div class="metric">
+            <h3>Decisão correta</h3>
+            <strong>Objetivo + prazo + emissor</strong>
+            <span class="small">O segredo não é caçar a maior taxa, mas alinhar instrumento, tempo e necessidade real.</span>
+          </div>
+          <div class="metric">
+            <h3>Regra prática</h3>
+            <strong>Liquidez custa prêmio</strong>
+            <span class="small">Quanto maior a flexibilidade, menor tende a ser a taxa. Quanto maior a paciência, maior pode ser o retorno.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fundamento">
+      <div class="container">
+        <div class="section-head">
+          <h2>1. Como o CDB funciona</h2>
+          <p>
+            Ao aplicar em um CDB, você está emprestando dinheiro ao banco emissor.
+            O banco usa esse capital em suas operações de crédito e devolve principal mais juros ao investidor.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <span class="badge b-blue">Lógica do produto</span>
+            <h3>Empréstimo às avessas</h3>
+            <p>O fluxo é simples:</p>
+            <ul>
+              <li>investidor entrega capital;</li>
+              <li>banco emissor capta recursos;</li>
+              <li>o banco aloca esse dinheiro em crédito;</li>
+              <li>o investidor recebe remuneração pelo risco e pelo prazo.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge b-green">Leitura correta</span>
+            <h3>Você vira credor do banco</h3>
+            <p>
+              O risco principal não é “o governo”, e sim a instituição emissora.
+              Por isso, entender emissor, liquidez e cobertura é parte central da análise.
+            </p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="quote">
+          “O segredo não é buscar a maior taxa, mas o alinhamento perfeito entre objetivo, prazo e instrumento.”
+        </div>
+      </div>
+    </section>
+
+    <section id="tipos">
+      <div class="container">
+        <div class="section-head">
+          <h2>2. Os três motores do dinheiro</h2>
+          <p>
+            A escolha entre prefixado, pós-fixado e híbrido depende do cenário macro, da função do capital
+            e do horizonte do investimento.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <span class="badge b-yellow">Prefixado</span>
+            <h3>Taxa travada</h3>
+            <p>
+              Você sabe desde o início a taxa contratada. Se levar até o vencimento, o retorno segue a matemática acordada.
+            </p>
+            <ul>
+              <li>bom quando a taxa atual parece alta;</li>
+              <li>ganha força se os juros caírem depois;</li>
+              <li>pede disciplina com prazo.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge b-blue">Pós-fixado</span>
+            <h3>Indexado ao CDI</h3>
+            <p>
+              Acompanha um indexador diário, em geral o CDI.
+              É o formato mais comum para caixa e reserva.
+            </p>
+            <ul>
+              <li>ideal para liquidez;</li>
+              <li>útil em cenário de juros altos;</li>
+              <li>bom para emergência e curto prazo.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge b-green">Híbrido</span>
+            <h3>Inflação + taxa real</h3>
+            <p>
+              Combina proteção inflacionária com ganho real contratado, como IPCA + spread.
+            </p>
+            <ul>
+              <li>mais alinhado ao longo prazo;</li>
+              <li>protege poder de compra;</li>
+              <li>exige mais tolerância a oscilação antes do vencimento.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="liquidez">
+      <div class="container">
+        <div class="section-head">
+          <h2>3. Flexibilidade ou prêmio?</h2>
+          <p>
+            Existe um dilema clássico na renda fixa: ter o dinheiro sempre disponível ou aceitar travá-lo
+            para buscar uma taxa melhor.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <span class="badge b-green">Liquidez diária</span>
+            <h3>O dinheiro acompanha seu ritmo</h3>
+            <ul>
+              <li>saque rápido;</li>
+              <li>mais liberdade para emergências;</li>
+              <li>taxa tende a ser menor.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge b-yellow">Liquidez no vencimento</span>
+            <h3>O prêmio pela paciência</h3>
+            <ul>
+              <li>capital bloqueado até a data final;</li>
+              <li>taxas geralmente mais atraentes;</li>
+              <li>melhor eficiência tributária em prazos longos.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-head">
+          <h2>4. Marcação a mercado</h2>
+          <p>
+            Se as taxas sobem depois da sua compra, títulos antigos ficam menos atraentes e o preço deles cai
+            no mercado secundário. Isso pesa sobretudo em resgate antecipado.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge b-red">Ponto crítico</span>
+          <h3>A armadilha do resgate antecipado</h3>
+          <p>
+            A oscilação de preço importa para quem vende antes do vencimento.
+            Quem carrega até o fim, em geral, preserva a lógica contratada do papel.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tributacao">
+      <div class="container">
+        <div class="section-head">
+          <h2>5. Escada tributária</h2>
+          <p>
+            O Imposto de Renda em renda fixa cai conforme o prazo aumenta. Tempo não é só retorno:
+            é também eficiência líquida.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Até 180 dias</h3>
+            <p>IR de <strong>22,5%</strong></p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>181 a 360 dias</h3>
+            <p>IR de <strong>20%</strong></p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>361 a 720 dias</h3>
+            <p>IR de <strong>17,5%</strong></p>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <h3>Acima de 720 dias</h3>
+            <p>IR de <strong>15%</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="riscos">
+      <div class="container">
+        <div class="section-head">
+          <h2>6. Os 4 inimigos ocultos</h2>
+          <p>
+            Renda fixa não significa garantia absoluta. Significa previsibilidade das regras,
+            mas com riscos muito reais.
+          </p>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="card">
+            <span class="badge b-red">Crédito</span>
+            <h4>Saúde do emissor</h4>
+            <p>O banco ou emissor pode ter deterioração financeira.</p>
+          </div>
+          <div class="card">
+            <span class="badge b-blue">Mercado</span>
+            <h4>Oscilação de taxa</h4>
+            <p>Juros e inflação mudam o preço dos papéis no meio do caminho.</p>
+          </div>
+          <div class="card">
+            <span class="badge b-yellow">Liquidez</span>
+            <h4>Dificuldade de saída</h4>
+            <p>Nem sempre haverá comprador disposto a pagar o que você quer.</p>
+          </div>
+          <div class="card">
+            <span class="badge b-green">Reinvestimento</span>
+            <h4>Taxa futura pior</h4>
+            <p>Ao vencer, talvez você precise reaplicar num cenário menos favorável.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fgc">
+      <div class="container">
+        <div class="section-head">
+          <h2>7. Emissor e guarda-chuva do FGC</h2>
+          <p>
+            O FGC ajuda, mas não elimina a necessidade de análise. Taxas muito acima da média
+            podem sinalizar maior risco percebido pelo mercado.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <span class="badge b-green">Cobertura</span>
+            <h3>Proteção por CPF e instituição</h3>
+            <ul>
+              <li>até R$ 250 mil por CPF por instituição financeira;</li>
+              <li>teto global de R$ 1 milhão;</li>
+              <li>renovação do teto global a cada 4 anos.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge b-red">Alerta</span>
+            <h3>Taxa alta demais merece auditoria</h3>
+            <p>
+              Banco menor pode pagar mais para compensar percepção de risco maior.
+              Nunca olhe só a taxa. Observe rating, estrutura, porte e coerência do prêmio.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prazo">
+      <div class="container">
+        <div class="section-head">
+          <h2>8. O cabo de guerra do prazo</h2>
+          <p>
+            Títulos curtos e longos têm perfis de risco muito diferentes.
+            O curto sofre mais com reinvestimento. O longo sofre mais com mercado.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <span class="badge b-blue">Títulos curtos</span>
+            <h3>Menor oscilação de preço</h3>
+            <ul>
+              <li>baixo risco de mercado;</li>
+              <li>maior risco de reinvestimento;</li>
+              <li>úteis para caixa e janelas próximas.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge b-yellow">Títulos longos</span>
+            <h3>Maior sensibilidade</h3>
+            <ul>
+              <li>menor risco de reinvestimento;</li>
+              <li>maior impacto de inflação e juros;</li>
+              <li>pedem convicção e alinhamento de prazo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="secundario">
+      <div class="container">
+        <div class="section-head">
+          <h2>9. Mercado secundário e spread</h2>
+          <p>
+            No secundário, existe diferença entre o preço que o vendedor deseja
+            e o preço que o comprador aceita pagar. Esse deságio é parte do risco de liquidez.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge b-red">Bid/Ask Spread</span>
+          <h3>Como mitigar o risco de liquidez</h3>
+          <ul>
+            <li>preferir ofertas públicas mais líquidas;</li>
+            <li>observar tamanho da emissão;</li>
+            <li>avaliar preço unitário e pulverização do ativo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="estrategia">
+      <div class="container">
+        <div class="section-head">
+          <h2>10. Matriz de decisão do investidor</h2>
+          <p>
+            Antes de investir, a pergunta correta é: qual é a função desse capital?
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <span class="badge b-green">Caixa rápido / emergência</span>
+            <h3>Liquidez diária</h3>
+            <p>Pós-fixado próximo de 100% do CDI em bancos sólidos.</p>
+          </div>
+
+          <div class="card">
+            <span class="badge b-yellow">Objetivo definido</span>
+            <h3>Liquidez no vencimento</h3>
+            <p>Prefixado ou pós-fixado, com foco em prazo coerente e eficiência tributária.</p>
+          </div>
+
+          <div class="card">
+            <span class="badge b-blue">Aposentadoria / preservação</span>
+            <h3>Prazo longo</h3>
+            <p>Híbrido, como IPCA+, para proteger o poder de compra e reduzir reinvestimento.</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-head">
+          <h2>11. Protocolo de proteção e escala</h2>
+          <p>
+            Uma carteira melhor não depende só de taxa. Depende de estrutura.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Diversifique instituições</h3>
+            <p>Espalhe o capital entre emissores diferentes para reduzir concentração e usar melhor o limite do FGC.</p>
+          </div>
+
+          <div class="card">
+            <h3>Escalone vencimentos</h3>
+            <p>Monte uma escada de prazos para reduzir risco de reinvestimento em um único momento.</p>
+          </div>
+
+          <div class="card">
+            <h3>Otimize a escada tributária</h3>
+            <p>Quando fizer sentido, use o tempo a seu favor para melhorar o ganho líquido.</p>
+          </div>
+
+          <div class="card">
+            <h3>Audite o prêmio de risco</h3>
+            <p>Taxa muito acima da média pede análise mais profunda, não entusiasmo automático.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="card">
+          <span class="badge b-green">Fechamento</span>
+          <h2 style="margin-top:0;">Conclusão</h2>
+          <p>
+            Em renda fixa, o melhor investimento não é o que grita maior taxa — é o que combina
+            segurança, prazo, liquidez e objetivo. Quando você entende a anatomia do CDB, para de comprar taxa
+            e passa a construir estratégia.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p><strong>AtúriaFin</strong> • Blueprint da Renda Fixa</p>
+    <p class="small">Site estático pronto para GitHub Pages</p>
+  </footer>
+
+</body>
+</html>
